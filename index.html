@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airbnb Copilot — Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #1a1a1a;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e0e0e0; background: #121212; }
+      a { color: #8ab4f8; }
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 4px; }
+    h2 { font-size: 1.15rem; margin-top: 28px; }
+    .updated { font-size: 0.85rem; color: #888; margin-bottom: 24px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: May 2026</p>
+
+  <p><strong>Airbnb Copilot</strong> is a Chrome extension that helps you find Airbnb listings matching your personal preferences. This policy explains what data the extension handles and how.</p>
+
+  <h2>Data stored locally</h2>
+  <p>All extension data is stored on your device using the browser's built-in IndexedDB storage. This includes:</p>
+  <ul>
+    <li>Your search parameters (location, dates, price range, criteria)</li>
+    <li>Listing data collected during a run (titles, descriptions, ratings, scores)</li>
+    <li>Your settings (model choice, scan delays, thresholds)</li>
+    <li>Your Gemini API key</li>
+    <li>Run history and logs</li>
+  </ul>
+  <p>None of this data is transmitted to us or any third party. It stays in your browser and you can delete it at any time by removing the extension.</p>
+
+  <h2>Third-party API usage</h2>
+  <p>The extension sends data to the <strong>Google Gemini API</strong> (<code>generativelanguage.googleapis.com</code>) to score listings. This includes:</p>
+  <ul>
+    <li>Listing photo URLs (fetched by Gemini from Airbnb's CDN)</li>
+    <li>Listing titles and descriptions</li>
+    <li>Your search criteria (so Gemini can score against them)</li>
+  </ul>
+  <p>These requests are made using <strong>your own Gemini API key</strong>, which you provide in the Settings tab. The extension never stores, proxies, or relays your API key through any server other than Google's.</p>
+  <p>Google's handling of data sent to the Gemini API is governed by <a href="https://ai.google.dev/gemini-api/terms" target="_blank">Google's Gemini API Terms of Service</a>.</p>
+
+  <h2>Airbnb interaction</h2>
+  <p>The extension opens Airbnb pages in a browser tab and reads listing information (titles, descriptions, photos, ratings, prices) from the page DOM. It behaves like a regular browser tab — no hidden requests, no API exploitation, no credential access. It only reads publicly visible listing information.</p>
+
+  <h2>Data we collect</h2>
+  <p><strong>None.</strong> The extension has no server, no analytics, no telemetry, no tracking. We do not collect, store, or transmit any user data.</p>
+
+  <h2>Permissions explained</h2>
+  <ul>
+    <li><strong>storage / unlimitedStorage</strong> — save your runs, listings, settings, and logs locally in IndexedDB</li>
+    <li><strong>tabs / tabGroups</strong> — open and manage the Airbnb tab used during a run, and group it so it doesn't clutter your workspace</li>
+    <li><strong>scripting</strong> — inject a content script into Airbnb pages to read listing data from the DOM</li>
+    <li><strong>sidePanel</strong> — display the extension's UI as a Chrome side panel</li>
+    <li><strong>notifications</strong> — alert you when a run needs attention (e.g. CAPTCHA detected)</li>
+    <li><strong>Host permissions (airbnb.* domains)</strong> — required to interact with Airbnb pages across all supported country domains</li>
+    <li><strong>muscache.com</strong> — Airbnb's image CDN, used to load listing photos</li>
+    <li><strong>generativelanguage.googleapis.com</strong> — Google's Gemini API endpoint for AI scoring</li>
+  </ul>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the updated version will be published with the extension update. The "last updated" date at the top will reflect the change.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or concerns? Reach out on <a href="https://x.com/tsvtxt" target="_blank">X (@tsvtxt)</a> or <a href="https://linkedin.com/in/tsvetan-dimitrov" target="_blank">LinkedIn</a>.</p>
+</body>
+</html>
